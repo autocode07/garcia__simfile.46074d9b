@@ -133,7 +133,7 @@ class SSCCharts(BaseCharts[SSCChart]):
     """
 
 
-class SSCSimfile(BaseSimfile):
+class SSCSimfile():
     """
     SSC implementation of :class:`~simfile.base.BaseSimfile`.
 

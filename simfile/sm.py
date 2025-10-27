@@ -116,19 +116,21 @@ class SMChart(BaseChart):
         self._from_msd(param.components[1:])
 
     def serialize(self, file):
-        param = MSDParameter(
-            (
-                "NOTES",
-                f"\n     {self.stepstype}",
-                f"\n     {self.description}",
-                f"\n     {self.difficulty}",
-                f"\n     {self.meter}",
-                f"\n     {self.radarvalues}",
-                f"\n{self.notes}\n",
-                *(self.extradata or []),
-            )
-        )
-        file.write(str(param))
+        """TODO: Implement this function"""
+        file.write("#NOTES:")
+    
+        # Write the 6 standard properties
+        for property in SM_CHART_PROPERTIES:
+            file.write(self[property])
+            file.write(":")
+    
+        # Write any extra data if it exists
+        if self.extradata:
+            for extra in self.extradata:
+                file.write(extra)
+                file.write(":")
+    
+        file.write(";\n")
 
     def __eq__(self, other):
         return (

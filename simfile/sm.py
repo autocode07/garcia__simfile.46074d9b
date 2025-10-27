@@ -22,7 +22,7 @@ SM_CHART_PROPERTIES = (
 )
 
 
-class SMChart(BaseChart):
+class SMChart():
     """
     SM implementation of :class:`~simfile.base.BaseChart`.
 
